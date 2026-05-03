@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BL15-2 SPEC Macro Generator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 10px;
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #444;
+            font-size: 1.2em;
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 150px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #555;
+            font-size: 0.9em;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 2px rgba(0,102,204,0.2);
+        }
+        .form-group input.error {
+            border-color: #cc0000;
+        }
+        .sample-card {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        .sample-card h3 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 1em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .btn-primary {
+            background: #0066cc;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0052a3;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #218838;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        #output-section {
+            display: none;
+        }
+        #macro-output {
+            width: 100%;
+            height: 400px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 13px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            resize: vertical;
+        }
+        .error-list {
+            background: #fff5f5;
+            border: 1px solid #dc3545;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .error-list h4 {
+            margin: 0 0 10px 0;
+            color: #dc3545;
+        }
+        .error-list ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #721c24;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+        }
+        .position-inputs {
+            display: flex;
+            gap: 10px;
+        }
+        .position-inputs .form-group {
+            min-width: 80px;
+            flex: 1;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .help-text {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 3px;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        #output-container {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <h1>BL15-2 SPEC Macro Generator</h1>
+
+    <div class="error-list" id="error-list">
+        <h4>Please fix the following errors:</h4>
+        <ul id="error-items"></ul>
+    </div>
+
+    <div class="section">
+        <h2>Run Configuration</h2>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="xas-macro">XAS Macro File</label>
+                <input type="text" id="xas-macro" placeholder="e.g., Ru_XAS.mac" value="Ru_XAS.mac">
+                <div class="help-text">Element-specific macro (e.g., Fe_XAS.mac, Cu_XAS.mac)</div>
+            </div>
+            <div class="form-group">
+                <label for="macro-name">Output Macro Name</label>
+                <input type="text" id="macro-name" placeholder="e.g., run1.mac" value="run1.mac">
+                <div class="help-text">Name for saving this macro</div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="loop-macro">
+                <label for="loop-macro" style="margin-bottom: 0;">Loop macro (re-run when complete)</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Samples</h2>
+        <div id="samples-container"></div>
+        <button class="btn btn-primary" onclick="addSample()">+ Add Sample</button>
+    </div>
+
+    <div class="actions">
+        <button class="btn btn-success" onclick="generateMacro()">Generate Macro</button>
+        <button class="btn btn-secondary" onclick="clearForm()">Clear All</button>
+    </div>
+
+    <div class="section" id="output-section">
+        <h2>Generated Macro</h2>
+        <div id="output-container">
+            <button class="btn btn-secondary copy-btn" onclick="copyMacro()">Copy to Clipboard</button>
+            <textarea id="macro-output" readonly></textarea>
+        </div>
+    </div>
+
+    <script>
+        let sampleCount = 0;
+
+        function addSample(data = null) {
+            sampleCount++;
+            const container = document.getElementById('samples-container');
+            const card = document.createElement('div');
+            card.className = 'sample-card';
+            card.id = `sample-${sampleCount}`;
+
+            card.innerHTML = `
+                <h3>
+                    <span>Sample ${sampleCount}</span>
+                    <button class="btn btn-danger" onclick="removeSample(${sampleCount})">Remove</button>
+                </h3>
+                <div class="form-row">
+                    <div class="form-group" style="flex: 2;">
+                        <label>Sample Name</label>
+                        <input type="text" class="sample-name" placeholder="e.g., 1_0P4_percent_RuO2_in_sugar" value="${data?.name || ''}">
+                        <div class="help-text">Descriptive name (no spaces, use underscores)</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Sx (horizontal)</label>
+                        <input type="number" step="0.01" class="sample-sx" placeholder="-10.0" value="${data?.sx || ''}">
+                    </div>
+                    <div class="form-group">
+                        <label>Sy (depth)</label>
+                        <input type="number" step="0.01" class="sample-sy" placeholder="1.0" value="${data?.sy || ''}">
+                    </div>
+                    <div class="form-group">
+                        <label>Sz (vertical)</label>
+                        <input type="number" step="0.01" class="sample-sz" placeholder="0.0" value="${data?.sz || ''}">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Count Time (sec)</label>
+                        <input type="number" step="0.1" min="0.1" class="sample-cnt" placeholder="0.5" value="${data?.cnt_sec || '0.5'}">
+                    </div>
+                    <div class="form-group">
+                        <label>Number of Scans</label>
+                        <input type="number" min="1" class="sample-nscans" placeholder="10" value="${data?.nbr_scan || '10'}">
+                    </div>
+                    <div class="form-group">
+                        <label>Emission Energy (eV)</label>
+                        <input type="number" step="0.1" class="sample-emission" placeholder="19275.2" value="${data?.emission || ''}">
+                    </div>
+                    <div class="form-group">
+                        <label>Filter Count</label>
+                        <input type="number" min="0" max="255" class="sample-filter" placeholder="0" value="${data?.nbr_filter || '0'}">
+                        <div class="help-text">0-255 bitmask</div>
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(card);
+            updateSampleNumbers();
+        }
+
+        function removeSample(id) {
+            const card = document.getElementById(`sample-${id}`);
+            if (card) {
+                card.remove();
+                updateSampleNumbers();
+            }
+        }
+
+        function updateSampleNumbers() {
+            const cards = document.querySelectorAll('.sample-card');
+            cards.forEach((card, index) => {
+                card.querySelector('h3 span').textContent = `Sample ${index + 1}`;
+            });
+        }
+
+        function getSamples() {
+            const samples = [];
+            const cards = document.querySelectorAll('.sample-card');
+            cards.forEach(card => {
+                samples.push({
+                    name: card.querySelector('.sample-name').value.trim(),
+                    sx: card.querySelector('.sample-sx').value,
+                    sy: card.querySelector('.sample-sy').value,
+                    sz: card.querySelector('.sample-sz').value,
+                    cnt_sec: card.querySelector('.sample-cnt').value,
+                    nbr_scan: card.querySelector('.sample-nscans').value,
+                    emission: card.querySelector('.sample-emission').value,
+                    nbr_filter: card.querySelector('.sample-filter').value
+                });
+            });
+            return samples;
+        }
+
+        async function generateMacro() {
+            const data = {
+                xas_macro: document.getElementById('xas-macro').value.trim(),
+                macro_name: document.getElementById('macro-name').value.trim(),
+                loop_macro: document.getElementById('loop-macro').checked,
+                samples: getSamples()
+            };
+
+            try {
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById('error-list').style.display = 'none';
+                    document.getElementById('output-section').style.display = 'block';
+                    document.getElementById('macro-output').value = result.macro;
+                    document.getElementById('output-section').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    showErrors(result.errors);
+                }
+            } catch (err) {
+                showErrors(['Failed to generate macro: ' + err.message]);
+            }
+        }
+
+        function showErrors(errors) {
+            const errorList = document.getElementById('error-list');
+            const errorItems = document.getElementById('error-items');
+            errorItems.innerHTML = errors.map(e => `<li>${e}</li>`).join('');
+            errorList.style.display = 'block';
+            errorList.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function clearForm() {
+            if (confirm('Clear all samples and reset the form?')) {
+                document.getElementById('samples-container').innerHTML = '';
+                document.getElementById('output-section').style.display = 'none';
+                document.getElementById('error-list').style.display = 'none';
+                sampleCount = 0;
+                addSample();
+            }
+        }
+
+        function copyMacro() {
+            const textarea = document.getElementById('macro-output');
+            textarea.select();
+            document.execCommand('copy');
+            alert('Macro copied to clipboard!');
+        }
+
+        // Initialize with one sample
+        addSample();
+    </script>
+</body>
+</html>
