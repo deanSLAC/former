@@ -10,9 +10,9 @@
         }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            max-width: 1000px;
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 24px 32px;
             background: #f5f5f5;
         }
         h1 {
@@ -20,9 +20,14 @@
             border-bottom: 2px solid #0066cc;
             padding-bottom: 10px;
         }
+        .subtitle {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: -10px;
+        }
         .section {
             background: white;
-            padding: 20px;
+            padding: 20px 24px;
             margin-bottom: 20px;
             border-radius: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -35,12 +40,12 @@
         .form-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 16px;
             margin-bottom: 15px;
         }
         .form-group {
             flex: 1;
-            min-width: 150px;
+            min-width: 130px;
         }
         .form-group label {
             display: block;
@@ -68,9 +73,12 @@
             background: #fafafa;
             border: 1px solid #e0e0e0;
             border-radius: 6px;
-            padding: 15px;
+            padding: 18px;
             margin-bottom: 15px;
             position: relative;
+        }
+        .sample-card.disabled {
+            opacity: 0.6;
         }
         .sample-card h3 {
             margin: 0 0 15px 0;
@@ -79,6 +87,12 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
+        }
+        .sample-card h3 .title-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
         .btn {
             padding: 10px 20px;
@@ -89,42 +103,18 @@
             font-weight: 500;
             transition: background 0.2s;
         }
-        .btn-primary {
-            background: #0066cc;
-            color: white;
-        }
-        .btn-primary:hover {
-            background: #0052a3;
-        }
-        .btn-success {
-            background: #28a745;
-            color: white;
-        }
-        .btn-success:hover {
-            background: #218838;
-        }
-        .btn-danger {
-            background: #dc3545;
-            color: white;
-            padding: 5px 10px;
-            font-size: 12px;
-        }
-        .btn-danger:hover {
-            background: #c82333;
-        }
-        .btn-secondary {
-            background: #6c757d;
-            color: white;
-        }
-        .btn-secondary:hover {
-            background: #5a6268;
-        }
-        #output-section {
-            display: none;
-        }
+        .btn-primary { background: #0066cc; color: white; }
+        .btn-primary:hover { background: #0052a3; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-success:hover { background: #218838; }
+        .btn-danger { background: #dc3545; color: white; padding: 5px 10px; font-size: 12px; }
+        .btn-danger:hover { background: #c82333; }
+        .btn-secondary { background: #6c757d; color: white; }
+        .btn-secondary:hover { background: #5a6268; }
+        #output-section { display: none; }
         #macro-output {
             width: 100%;
-            height: 400px;
+            height: 460px;
             font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
             font-size: 13px;
             padding: 15px;
@@ -142,53 +132,67 @@
             margin-bottom: 20px;
             display: none;
         }
-        .error-list h4 {
-            margin: 0 0 10px 0;
-            color: #dc3545;
-        }
-        .error-list ul {
-            margin: 0;
-            padding-left: 20px;
-            color: #721c24;
-        }
+        .error-list h4 { margin: 0 0 10px 0; color: #dc3545; }
+        .error-list ul { margin: 0; padding-left: 20px; color: #721c24; }
         .checkbox-group {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
-        .checkbox-group input[type="checkbox"] {
-            width: auto;
+        .checkbox-group input[type="checkbox"] { width: auto; }
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-size: 0.9em;
+            font-weight: 500;
+            color: #555;
         }
-        .position-inputs {
-            display: flex;
-            gap: 10px;
+        .field-group {
+            border: 1px dashed #d0d0d0;
+            border-radius: 5px;
+            padding: 14px;
+            margin-bottom: 12px;
         }
-        .position-inputs .form-group {
-            min-width: 80px;
-            flex: 1;
-        }
-        .actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-        }
-        .help-text {
+        .field-group .field-group-title {
             font-size: 0.8em;
-            color: #666;
-            margin-top: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #888;
+            margin-bottom: 8px;
+            font-weight: 600;
         }
-        .copy-btn {
-            position: absolute;
-            top: 10px;
-            right: 10px;
+        .technique-box {
+            border-left: 3px solid #b07cd6;
+            background: #faf7fd;
+            border-radius: 5px;
+            padding: 14px;
+            margin-bottom: 12px;
         }
-        #output-container {
-            position: relative;
+        .technique-box .field-group-title { color: #8a5cb0; }
+        .mode-banner {
+            background: #f3ecfa;
+            border: 1px solid #d9c4ec;
+            color: #6b4a8a;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 0.85em;
+            margin-bottom: 14px;
         }
+        .actions { display: flex; gap: 10px; margin-top: 20px; }
+        .help-text { font-size: 0.8em; color: #666; margin-top: 3px; }
+        .copy-btn { position: absolute; top: 10px; right: 10px; }
+        #output-container { position: relative; }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
     <h1>BL15-2 SPEC Macro Generator</h1>
+    <p class="subtitle">Generate area-rastering XAS run macros (<code>run_template_move.mac</code> style)</p>
+
+    <datalist id="element-options">
+        <option value="As"><option value="Pb"><option value="W"><option value="Se">
+        <option value="Zn"><option value="Hg"><option value="Fe"><option value="Cu">
+        <option value="Mn"><option value="Ni"><option value="Co"><option value="Cr">
+    </datalist>
 
     <div class="error-list" id="error-list">
         <h4>Please fix the following errors:</h4>
@@ -198,21 +202,59 @@
     <div class="section">
         <h2>Run Configuration</h2>
         <div class="form-row">
-            <div class="form-group">
+            <div class="form-group" id="std-macro-field">
                 <label for="xas-macro">XAS Macro File</label>
-                <input type="text" id="xas-macro" placeholder="e.g., Ru_XAS.mac" value="Ru_XAS.mac">
-                <div class="help-text">Element-specific macro (e.g., Fe_XAS.mac, Cu_XAS.mac)</div>
+                <input type="text" id="xas-macro" placeholder="e.g., Hg_xas.mac" value="Hg_xas.mac">
+                <div class="help-text">Element-specific scan macro; the function name is this minus <code>.mac</code></div>
+            </div>
+            <div class="form-group hidden" id="adv-elements-field">
+                <label for="elements-preload">Elements to Preload</label>
+                <input type="text" id="elements-preload" placeholder="As, Pb, W, Se, Zn, Hg" value="As, Pb, W, Se, Zn, Hg">
+                <div class="help-text">Loads <code>&lt;El&gt;_XAS.mac</code> for each; per-sample element picks from these</div>
             </div>
             <div class="form-group">
                 <label for="macro-name">Output Macro Name</label>
                 <input type="text" id="macro-name" placeholder="e.g., run1.mac" value="run1.mac">
-                <div class="help-text">Name for saving this macro</div>
+                <div class="help-text">Filename you'll save this macro as</div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="h-fwhm">Horizontal FWHM (mm)</label>
+                <input type="number" step="0.001" id="h-fwhm" value="0.710">
+                <div class="help-text">SX_DEL = FWHM × multiplier</div>
+            </div>
+            <div class="form-group">
+                <label for="v-fwhm">Vertical FWHM (mm)</label>
+                <input type="number" step="0.001" id="v-fwhm" value="0.160">
+                <div class="help-text">SZ_DEL = FWHM × multiplier</div>
+            </div>
+            <div class="form-group">
+                <label for="step-mult">Step = FWHM ×</label>
+                <input type="number" step="0.1" min="0.1" id="step-mult" value="2">
+                <div class="help-text">Spot spacing multiplier</div>
+            </div>
+            <div class="form-group">
+                <label for="scans-per-spot">Scans per Spot</label>
+                <input type="number" min="1" step="1" id="scans-per-spot" value="1">
+                <div class="help-text">SCANS_PER_SPOT (global)</div>
+            </div>
+            <div class="form-group">
+                <label for="fson-time">fson Time (sec)</label>
+                <input type="number" step="0.01" min="0" id="fson-time" value="0.05">
+                <div class="help-text">File-save settle time</div>
             </div>
         </div>
         <div class="form-row">
             <div class="form-group checkbox-group">
-                <input type="checkbox" id="loop-macro">
-                <label for="loop-macro" style="margin-bottom: 0;">Loop macro (re-run when complete)</label>
+                <input type="checkbox" id="auto-requeue" checked>
+                <label for="auto-requeue">Auto-requeue until all spots scanned (recommended for raster mode)</label>
+            </div>
+        </div>
+        <div class="form-row" style="margin-bottom: 0;">
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="advanced" onchange="syncAdvancedMode()">
+                <label for="advanced">Advanced techniques &mdash; RIXS, emission sweeps &amp; concentration scans (<code>run_template.mac</code> style)</label>
             </div>
         </div>
     </div>
@@ -239,62 +281,179 @@
     <script>
         let sampleCount = 0;
 
+        // Prefilled example matching sample 1 of run_template_move.mac (+ run_template.mac advanced defaults)
+        const EXAMPLE = {
+            name: 'Hg_Ben_AA24', enabled: true, change_spot: true,
+            sx_lo: '-3.6', sx_hi: '2.25', sy_lo: '-0.7', sy_hi: '5.36', sz_lo: '19.3', sz_hi: '21.6',
+            sx_pos: '-0.6', sy_pos: '2.46', sz_pos: '21.56',
+            emission: '9987.97', time_sec: '1', filters: '0', repetitions: '12',
+            element: 'Se', xas_filter: '2', xas_emiss_en: '5899.0', xas_repetitions: '0', xas_time: '0.5',
+            do_rixs: true, time_rixs: '0.5', emiss_en_start: '8644', emiss_en_end: '8634', emiss_en_step: '-0.2',
+            conc_energy: '9900', conc_emiss: '8639.5'
+        };
+
+        function isAdvanced() {
+            return document.getElementById('advanced').checked;
+        }
+
         function addSample(data = null) {
             sampleCount++;
+            const id = sampleCount;
+            const d = data || {};
             const container = document.getElementById('samples-container');
             const card = document.createElement('div');
             card.className = 'sample-card';
-            card.id = `sample-${sampleCount}`;
+            card.id = `sample-${id}`;
+
+            const moveChecked = (d.change_spot === undefined ? true : d.change_spot) ? 'checked' : '';
+            const enabledChecked = (d.enabled === undefined ? true : d.enabled) ? 'checked' : '';
+            const rixsChecked = (d.do_rixs === undefined ? false : d.do_rixs) ? 'checked' : '';
 
             card.innerHTML = `
                 <h3>
-                    <span>Sample ${sampleCount}</span>
-                    <button class="btn btn-danger" onclick="removeSample(${sampleCount})">Remove</button>
+                    <span class="title-area">
+                        <span class="sample-label">Sample ${id}</span>
+                        <span class="checkbox-group">
+                            <input type="checkbox" class="sample-enabled" id="enabled-${id}" ${enabledChecked} onchange="syncCardState(${id})">
+                            <label for="enabled-${id}">Include in run</label>
+                        </span>
+                    </span>
+                    <button class="btn btn-danger" onclick="removeSample(${id})">Remove</button>
                 </h3>
                 <div class="form-row">
                     <div class="form-group" style="flex: 2;">
-                        <label>Sample Name</label>
-                        <input type="text" class="sample-name" placeholder="e.g., 1_0P4_percent_RuO2_in_sugar" value="${data?.name || ''}">
+                        <label>Sample Name (newfile)</label>
+                        <input type="text" class="sample-name" placeholder="e.g., Hg_Ben_AA24" value="${d.name || ''}">
                         <div class="help-text">Descriptive name (no spaces, use underscores)</div>
                     </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Sx (horizontal)</label>
-                        <input type="number" step="0.01" class="sample-sx" placeholder="-10.0" value="${data?.sx || ''}">
-                    </div>
-                    <div class="form-group">
-                        <label>Sy (depth)</label>
-                        <input type="number" step="0.01" class="sample-sy" placeholder="1.0" value="${data?.sy || ''}">
-                    </div>
-                    <div class="form-group">
-                        <label>Sz (vertical)</label>
-                        <input type="number" step="0.01" class="sample-sz" placeholder="0.0" value="${data?.sz || ''}">
+                    <div class="form-group" style="flex: 1.4;">
+                        <label>Scan Mode</label>
+                        <div class="checkbox-group" style="margin-top: 8px;">
+                            <input type="checkbox" class="sample-move" id="move-${id}" ${moveChecked} onchange="syncCardState(${id})">
+                            <label for="move-${id}">Move across area (raster)</label>
+                        </div>
+                        <div class="help-text">Unchecked = stay on one fixed spot</div>
                     </div>
                 </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Count Time (sec)</label>
-                        <input type="number" step="0.1" min="0.1" class="sample-cnt" placeholder="0.5" value="${data?.cnt_sec || '0.5'}">
+
+                <div class="field-group">
+                    <div class="field-group-title">Sample area (bounding box)</div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Sx LO</label><input type="number" step="0.01" class="sample-sx-lo" value="${d.sx_lo || ''}"></div>
+                        <div class="form-group"><label>Sx HI</label><input type="number" step="0.01" class="sample-sx-hi" value="${d.sx_hi || ''}"></div>
+                        <div class="form-group"><label>Sy LO</label><input type="number" step="0.01" class="sample-sy-lo" value="${d.sy_lo || ''}"></div>
+                        <div class="form-group"><label>Sy HI</label><input type="number" step="0.01" class="sample-sy-hi" value="${d.sy_hi || ''}"></div>
+                        <div class="form-group"><label>Sz LO</label><input type="number" step="0.01" class="sample-sz-lo" value="${d.sz_lo || ''}"></div>
+                        <div class="form-group"><label>Sz HI</label><input type="number" step="0.01" class="sample-sz-hi" value="${d.sz_hi || ''}"></div>
                     </div>
-                    <div class="form-group">
-                        <label>Number of Scans</label>
-                        <input type="number" min="1" class="sample-nscans" placeholder="10" value="${data?.nbr_scan || '10'}">
+                    <div class="help-text">Sx = horizontal, Sy = depth (follows Sx slope), Sz = vertical. The X range must be non-zero.</div>
+                </div>
+
+                <div class="field-group fixed-spot" id="fixed-spot-${id}">
+                    <div class="field-group-title">Fixed spot position (used when not moving)</div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Sx position</label><input type="number" step="0.01" class="sample-sx-pos" value="${d.sx_pos || ''}"></div>
+                        <div class="form-group"><label>Sy position</label><input type="number" step="0.01" class="sample-sy-pos" value="${d.sy_pos || ''}"></div>
+                        <div class="form-group"><label>Sz position</label><input type="number" step="0.01" class="sample-sz-pos" value="${d.sz_pos || ''}"></div>
                     </div>
-                    <div class="form-group">
-                        <label>Emission Energy (eV)</label>
-                        <input type="number" step="0.1" class="sample-emission" placeholder="19275.2" value="${data?.emission || ''}">
+                </div>
+
+                <!-- STANDARD HERFD scan parameters -->
+                <div class="field-group standard-scan">
+                    <div class="field-group-title">Scan parameters (HERFD XAS)</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Emission Energy (eV)</label>
+                            <input type="number" step="0.01" class="sample-emission" placeholder="9987.97" value="${d.emission || ''}">
+                        </div>
+                        <div class="form-group">
+                            <label>Count Time (sec)</label>
+                            <input type="number" step="0.1" min="0.1" class="sample-time" placeholder="1" value="${d.time_sec || '1'}">
+                        </div>
+                        <div class="form-group">
+                            <label>Repetitions</label>
+                            <input type="number" min="1" step="1" class="sample-reps" placeholder="12" value="${d.repetitions || '12'}">
+                            <div class="help-text">Spots to visit (raster) or repeats (fixed)</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Filter Count</label>
+                            <input type="number" min="0" max="255" class="sample-filter" placeholder="0" value="${d.filters || '0'}">
+                            <div class="help-text">0-255 bitmask</div>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label>Filter Count</label>
-                        <input type="number" min="0" max="255" class="sample-filter" placeholder="0" value="${data?.nbr_filter || '0'}">
-                        <div class="help-text">0-255 bitmask</div>
+                </div>
+
+                <!-- ADVANCED techniques (hidden unless Advanced mode is on) -->
+                <div class="advanced-scan hidden">
+                    <div class="mode-banner">
+                        Advanced mode: this sample runs <strong>XAS</strong> (only when repetitions &gt; 0) and/or a
+                        <strong>RIXS</strong> emission sweep with a concentration scan.
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" style="max-width: 220px;">
+                            <label>Element</label>
+                            <input type="text" class="sample-element" list="element-options" placeholder="Se" value="${d.element || 'Se'}">
+                            <div class="help-text">Used for <code>select_element()</code> and <code>&lt;El&gt;_cee</code></div>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <div class="field-group-title">XAS (runs only if repetitions &gt; 0)</div>
+                        <div class="form-row">
+                            <div class="form-group"><label>XAS Repetitions</label><input type="number" min="0" step="1" class="sample-xas-reps" value="${d.xas_repetitions || '0'}"><div class="help-text">0 = skip XAS</div></div>
+                            <div class="form-group"><label>XAS Time (sec)</label><input type="number" step="0.1" min="0" class="sample-xas-time" value="${d.xas_time || '0.5'}"></div>
+                            <div class="form-group"><label>XAS Emission (eV)</label><input type="number" step="0.01" class="sample-xas-emiss" value="${d.xas_emiss_en || ''}"></div>
+                            <div class="form-group"><label>XAS Filter</label><input type="number" min="0" step="1" class="sample-xas-filter" value="${d.xas_filter || '2'}"></div>
+                        </div>
+                    </div>
+                    <div class="technique-box">
+                        <div class="checkbox-group" style="margin-bottom: 10px;">
+                            <input type="checkbox" class="sample-do-rixs" id="rixs-${id}" ${rixsChecked} onchange="syncCardState(${id})">
+                            <label for="rixs-${id}">RIXS emission sweep + concentration scan</label>
+                        </div>
+                        <div class="rixs-fields">
+                            <div class="form-row">
+                                <div class="form-group"><label>RIXS Time (sec)</label><input type="number" step="0.1" min="0" class="sample-rixs-time" value="${d.time_rixs || '0.5'}"></div>
+                                <div class="form-group"><label>Emission Start (eV)</label><input type="number" step="0.01" class="sample-emiss-start" value="${d.emiss_en_start || ''}"></div>
+                                <div class="form-group"><label>Emission End (eV)</label><input type="number" step="0.01" class="sample-emiss-end" value="${d.emiss_en_end || ''}"></div>
+                                <div class="form-group"><label>Emission Step (eV)</label><input type="number" step="0.01" class="sample-emiss-step" value="${d.emiss_en_step || '-0.2'}"><div class="help-text">Negative steps down</div></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Concentration Energy (eV)</label><input type="number" step="0.01" class="sample-conc-energy" value="${d.conc_energy || ''}"></div>
+                                <div class="form-group"><label>Concentration Emission (eV)</label><input type="number" step="0.01" class="sample-conc-emiss" value="${d.conc_emiss || ''}"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             `;
 
             container.appendChild(card);
+            syncCardState(id);
             updateSampleNumbers();
+        }
+
+        function syncCardState(id) {
+            const card = document.getElementById(`sample-${id}`);
+            if (!card) return;
+            const advanced = isAdvanced();
+            const moving = card.querySelector('.sample-move').checked;
+            const enabled = card.querySelector('.sample-enabled').checked;
+            const rixsOn = card.querySelector('.sample-do-rixs').checked;
+
+            card.querySelector('.standard-scan').classList.toggle('hidden', advanced);
+            card.querySelector('.advanced-scan').classList.toggle('hidden', !advanced);
+            // Fixed-spot fields only matter for standard mode when staying put
+            card.querySelector('.fixed-spot').classList.toggle('hidden', advanced || moving);
+            card.querySelector('.rixs-fields').classList.toggle('hidden', !rixsOn);
+            card.classList.toggle('disabled', !enabled);
+        }
+
+        function syncAdvancedMode() {
+            const advanced = isAdvanced();
+            document.getElementById('std-macro-field').classList.toggle('hidden', advanced);
+            document.getElementById('adv-elements-field').classList.toggle('hidden', !advanced);
+            document.querySelectorAll('.sample-card').forEach(card => {
+                syncCardState(parseInt(card.id.split('-')[1], 10));
+            });
         }
 
         function removeSample(id) {
@@ -306,25 +465,41 @@
         }
 
         function updateSampleNumbers() {
-            const cards = document.querySelectorAll('.sample-card');
-            cards.forEach((card, index) => {
-                card.querySelector('h3 span').textContent = `Sample ${index + 1}`;
+            document.querySelectorAll('.sample-card').forEach((card, index) => {
+                card.querySelector('.sample-label').textContent = `Sample ${index + 1}`;
             });
         }
 
         function getSamples() {
             const samples = [];
-            const cards = document.querySelectorAll('.sample-card');
-            cards.forEach(card => {
+            document.querySelectorAll('.sample-card').forEach(card => {
+                const q = sel => card.querySelector(sel);
                 samples.push({
-                    name: card.querySelector('.sample-name').value.trim(),
-                    sx: card.querySelector('.sample-sx').value,
-                    sy: card.querySelector('.sample-sy').value,
-                    sz: card.querySelector('.sample-sz').value,
-                    cnt_sec: card.querySelector('.sample-cnt').value,
-                    nbr_scan: card.querySelector('.sample-nscans').value,
-                    emission: card.querySelector('.sample-emission').value,
-                    nbr_filter: card.querySelector('.sample-filter').value
+                    name: q('.sample-name').value.trim(),
+                    enabled: q('.sample-enabled').checked,
+                    change_spot: q('.sample-move').checked,
+                    sx_lo: q('.sample-sx-lo').value, sx_hi: q('.sample-sx-hi').value,
+                    sy_lo: q('.sample-sy-lo').value, sy_hi: q('.sample-sy-hi').value,
+                    sz_lo: q('.sample-sz-lo').value, sz_hi: q('.sample-sz-hi').value,
+                    sx_pos: q('.sample-sx-pos').value, sy_pos: q('.sample-sy-pos').value, sz_pos: q('.sample-sz-pos').value,
+                    // standard HERFD
+                    emission: q('.sample-emission').value,
+                    time_sec: q('.sample-time').value,
+                    filters: q('.sample-filter').value,
+                    repetitions: q('.sample-reps').value,
+                    // advanced
+                    element: q('.sample-element').value.trim(),
+                    xas_repetitions: q('.sample-xas-reps').value,
+                    xas_time: q('.sample-xas-time').value,
+                    xas_emiss_en: q('.sample-xas-emiss').value,
+                    xas_filter: q('.sample-xas-filter').value,
+                    do_rixs: q('.sample-do-rixs').checked,
+                    time_rixs: q('.sample-rixs-time').value,
+                    emiss_en_start: q('.sample-emiss-start').value,
+                    emiss_en_end: q('.sample-emiss-end').value,
+                    emiss_en_step: q('.sample-emiss-step').value,
+                    conc_energy: q('.sample-conc-energy').value,
+                    conc_emiss: q('.sample-conc-emiss').value
                 });
             });
             return samples;
@@ -332,9 +507,16 @@
 
         async function generateMacro() {
             const data = {
+                advanced: isAdvanced(),
                 xas_macro: document.getElementById('xas-macro').value.trim(),
+                elements_preload: document.getElementById('elements-preload').value.trim(),
                 macro_name: document.getElementById('macro-name').value.trim(),
-                loop_macro: document.getElementById('loop-macro').checked,
+                auto_requeue: document.getElementById('auto-requeue').checked,
+                h_fwhm: document.getElementById('h-fwhm').value,
+                v_fwhm: document.getElementById('v-fwhm').value,
+                step_mult: document.getElementById('step-mult').value,
+                scans_per_spot: document.getElementById('scans-per-spot').value,
+                fson_time: document.getElementById('fson-time').value,
                 samples: getSamples()
             };
 
@@ -344,9 +526,7 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(data)
                 });
-
                 const result = await response.json();
-
                 if (result.success) {
                     document.getElementById('error-list').style.display = 'none';
                     document.getElementById('output-section').style.display = 'block';
@@ -362,8 +542,7 @@
 
         function showErrors(errors) {
             const errorList = document.getElementById('error-list');
-            const errorItems = document.getElementById('error-items');
-            errorItems.innerHTML = errors.map(e => `<li>${e}</li>`).join('');
+            document.getElementById('error-items').innerHTML = errors.map(e => `<li>${e}</li>`).join('');
             errorList.style.display = 'block';
             errorList.scrollIntoView({ behavior: 'smooth' });
         }
@@ -375,6 +554,7 @@
                 document.getElementById('error-list').style.display = 'none';
                 sampleCount = 0;
                 addSample();
+                syncAdvancedMode();
             }
         }
 
@@ -385,8 +565,9 @@
             alert('Macro copied to clipboard!');
         }
 
-        // Initialize with one sample
-        addSample();
+        // Initialize with one prefilled example sample
+        addSample(EXAMPLE);
+        syncAdvancedMode();
     </script>
 </body>
 </html>

@@ -1,1 +1,5 @@
 venv/
+
+# Reference / real-experiment macros — contain sample names, energies, coords.
+# Keep these out of version control (pre-publication data).
+*.mac
